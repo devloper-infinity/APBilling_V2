@@ -278,7 +278,7 @@
             <!-- Navbar -->
             <nav class="main-header navbar navbar-expand-md navbar-light navbar-white">
                 <div class="container">
-                    <a href="DashboardEmployee.aspx" class="navbar-brand">
+                    <a href="VendorReportCanopy.aspx" class="navbar-brand">
                         <img src="../images/logo.png" class="ap-master-logo" alt="Infinity IPS" />
                         <%--<span class="brand-text font-weight-light">INFINITY IPS</span>--%>
                     </a>
@@ -287,7 +287,7 @@
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
-                    <div class="collapse navbar-collapse order-3" id="navbarCollapse">
+                   <%-- <div class="collapse navbar-collapse order-3" id="navbarCollapse">
                         <!-- Left navbar links -->
                         <ul class="navbar-nav">
                             <li class="nav-item" style="display: none;">
@@ -405,10 +405,10 @@
                                     <li><a href="IPSMargin.aspx" class="dropdown-item">Margin Report</a></li>
                                     <li><a href="CanopyMonthlyVendorSummary.aspx?user=IPS" class="dropdown-item">Monthly Vendor Summary</a></li>
 
-                                    <%--<li><a href="AbstractorCostingReport.aspx" class="dropdown-item">Abstractor Summary Report</a></li>--%>
-                                    <%--<li><a href="VendorBillingReport.aspx" class="dropdown-item">DE Vendor Billing Report</a></li>--%>
-                                    <%--<li><a href="IPSNegativeMargin.aspx" class="dropdown-item">Negative Margin Report</a></li>
-                                    <li><a href="RemoteUWReport.aspx" class="dropdown-item">Remote Underwriter Summary Report</a></li>--%>
+                                    <%--<li><a href="AbstractorCostingReport.aspx" class="dropdown-item">Abstractor Summary Report</a></li>
+                                 <li><a href="VendorBillingReport.aspx" class="dropdown-item">DE Vendor Billing Report</a></li>
+                                   <li><a href="IPSNegativeMargin.aspx" class="dropdown-item">Negative Margin Report</a></li>
+                                    <li><a href="RemoteUWReport.aspx" class="dropdown-item">Remote Underwriter Summary Report</a></li>
 
                                 </ul>
                             </li>
@@ -420,7 +420,7 @@
                                     <li><a href="LauraMacBillingReport.aspx" class="dropdown-item">LauraMac Billing Report</a></li>
                                     <li><a href="LoanLogicReport.aspx" class="dropdown-item">Loan Logic</a></li>
                                     <li><a href="Magna5SummaryReport.aspx" class="dropdown-item">Magna 5 Summary Report</a></li>
-                                    <%--<li><a href="RemoteUWReportCanopy.aspx" class="dropdown-item">Remote Underwriter Summary Report</a></li>--%>
+                                    <%--<li><a href="RemoteUWReportCanopy.aspx" class="dropdown-item">Remote Underwriter Summary Report</a></li>
                                     <li><a href="StewartIAReport.aspx" class="dropdown-item">StewartIA Summary Report</a></li>
                                     <li><a href="CanopyMargin.aspx" class="dropdown-item">Margin Report</a></li>
                                     <li><a href="CanopyMonthlyVendorSummary.aspx?user=Canopy" class="dropdown-item">Monthly Vendor Summary</a></li>
@@ -447,7 +447,30 @@
    </li>
                           
                         </ul>
-                    </div>
+                    </div> --%>
+
+                                     
+
+                    <asp:Repeater ID="rptParentMenu" runat="server">
+    <ItemTemplate>
+        <li class="nav-item dropdown">
+            <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle">
+                <%# Eval("MasterName") %>
+            </a>
+            <ul class="dropdown-menu border-0 shadow">
+                <asp:Repeater ID="rptChildMenu" runat="server" DataSource='<%# Eval("ChildMenus") %>'>
+                    <ItemTemplate>
+                        <li>
+                            <a href='<%# Eval("PageURL") %>' class="dropdown-item">
+                                <%# Eval("PageName") %>
+                            </a>
+                        </li>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </ul>
+        </li>
+    </ItemTemplate>
+</asp:Repeater>
 
                     <!-- Right navbar links -->
                     <ul class="order-1 order-md-3 navbar-nav navbar-no-expand ml-auto">
