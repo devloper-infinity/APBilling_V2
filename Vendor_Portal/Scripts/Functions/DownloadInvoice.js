@@ -283,6 +283,66 @@ $(document).on('click', '.view-btn', function () {
             $prodCountDivider.hide();
         }
     });
+
+
+
+
+    //Loan Production Count Date Wise 
+
+    var $prodDateWiseCountContainer = $("#tabProductionDateWiseCountContent");
+    var $prodDateWiseCountDivider = $("#productionDateWiseCountDivider");
+    var $prodDateWiseCountTbody = $("#LoanProductionDateWiseCountSummaryTable tbody");
+
+
+    $.ajax({
+        type: "POST",
+        url: "DownloadInvoice.aspx/GetUSLoanDateWiseProductionCount",
+        data: JSON.stringify({ EmpName: pseudoName, StartDate: StartDate, EndDate: EndDate }),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (response) {
+            var countData = typeof response.d === 'string' ? JSON.parse(response.d) : response.d;
+            $prodDateWiseCountTbody.empty();
+            if (countData && countData.length > 0) {
+                var totaldatewiseLoanCount = 0;
+                countData.forEach(function (item) {
+                    var review = item.Review !== null && item.Review !== undefined ? item.Review : '';
+                    var projectNumber = item.ProjectNumber !== null && item.ProjectNumber !== undefined ? item.ProjectNumber : '';
+                    var process = item.Process !== null && item.Process !== undefined ? item.Process : '';
+                    var ProcesDate = item.ProcesDate ? new Date(parseInt(String(item.ProcesDate).replace(/\D/g, ''), 10)).toISOString().slice(0, 10) : '';
+                    var loanCount = item.LoanCount !== null && item.LoanCount !== undefined ? item.LoanCount : 0;
+                    totaldatewiseLoanCount += parseInt(loanCount) || 0;
+                    if (review) {
+                        var parsedRevDate = new Date(review);
+                        if (!isNaN(parsedRevDate.getTime())) {
+                            review = (parsedRevDate.getMonth() + 1) + '/' + parsedRevDate.getDate() + '/' + parsedRevDate.getFullYear();
+                        }
+                    }
+
+                    var countTr = `<tr>
+                        <td>${review}</td>
+                        <td>${projectNumber}</td>
+                        <td>${process}</td>
+                        <td>${ProcesDate}</td>
+                        <td>${loanCount}</td>
+                    </tr>`;
+                    $prodDateWiseCountTbody.append(countTr);
+                });
+                var totalTr = `<tr class="fw-bold" style="background-color: #d0d5db; color: black;">
+                    <td colspan="4" style="padding: 6px; border: 0.5px solid #b4c6e7; text-align: right;"><strong>Total Loan Count:</strong></td>
+                    <td style="padding: 6px; border: 0.5px solid #b4c6e7; text-align: center;">${totaldatewiseLoanCount}</td>
+                </tr>`;
+                $prodDateWiseCountTbody.append(totalTr);
+                $prodDateWiseCountContainer.show();
+                $prodDateWiseCountDivider.show();
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error("Error fetching production count summary: ", error);
+            $prodDateWiseCountContainer.hide();
+            $prodDateWiseCountDivider.hide();
+        }
+    });
     // ==========================================
     // 2. NAVIN AJAX CALL: Loan Production Track
     // ==========================================
@@ -646,7 +706,80 @@ $(document).ready(function () {
                                 }
 
 
+                                // Fetch Date-Wise Production Count for PDF
+                                $.ajax({
+                                    type: "POST",
+                                    url: "DownloadInvoice.aspx/GetUSLoanDateWiseProductionCount",
+                                    data: JSON.stringify({ EmpName: pseudoName, StartDate: StartDate, EndDate: EndDate }),
+                                    contentType: "application/json; charset=utf-8",
+                                    dataType: "json",
+                                    success: function (dateCountResponse) {
+                                        var dateCountData = typeof dateCountResponse.d === 'string' ? JSON.parse(dateCountResponse.d) : dateCountResponse.d;
+                                        var prodDateWiseCountSectionHTML = '';
 
+                                        if (dateCountData && dateCountData.length > 0) {
+                                            var dwRowsHTML = '';
+                                            var dwSrNo = 0;
+                                            var totaldatewiseLoanCount = 0;
+
+                                            dateCountData.forEach(function (dItem) {
+                                                dwSrNo++;
+                                                var review = dItem.Review !== null && dItem.Review !== undefined ? dItem.Review : '';
+                                                var projectNumber = dItem.ProjectNumber !== null && dItem.ProjectNumber !== undefined ? dItem.ProjectNumber : '';
+                                                var process = dItem.Process !== null && dItem.Process !== undefined ? dItem.Process : '';
+                                                var procesDate = dItem.ProcesDate ? new Date(parseInt(String(dItem.ProcesDate).replace(/\D/g, ''), 10)).toISOString().slice(0, 10) : '';
+                                                var loanCount = dItem.LoanCount !== null && dItem.LoanCount !== undefined ? dItem.LoanCount : 0;
+
+                                                totaldatewiseLoanCount += parseInt(loanCount, 10) || 0;
+
+                                                if (review) {
+                                                    var parsedRevDate = new Date(review);
+                                                    if (!isNaN(parsedRevDate.getTime())) {
+                                                        review = (parsedRevDate.getMonth() + 1) + '/' + parsedRevDate.getDate() + '/' + parsedRevDate.getFullYear();
+                                                    }
+                                                }
+
+                                                dwRowsHTML += `
+                                            <tr>
+                                                <td style="padding: 3px 2px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px; width: 7%;">${dwSrNo}</td>
+                                                <td style="padding: 3px 2px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px; width: 25%;">${review}</td>
+                                                <td style="padding: 3px 2px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px; width: 28%;">${projectNumber}</td>
+                                                <td style="padding: 3px 2px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px; width: 15%;">${process}</td>
+                                                <td style="padding: 3px 2px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px; width: 13%;">${procesDate}</td>
+                                                <td style="padding: 3px 2px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px; width: 12%;">${loanCount}</td>
+                                            </tr>`;
+                                            });
+
+                                            dwRowsHTML += `
+                                        <tr style="background-color: #f2f5f9; font-weight: bold;">
+                                            <td colspan="5" style="padding: 4px; border: 0.5px solid #b4c6e7; text-align: right; font-size: 9px;">Total Loan Count:</td>
+                                            <td style="padding: 4px; border: 0.5px solid #b4c6e7; text-align: center; font-size: 9px;">${totaldatewiseLoanCount}</td>
+                                        </tr>`;
+
+                                            prodDateWiseCountSectionHTML = `
+                                        <div style="page-break-before: always;"></div>
+                                        <div style="margin-top: 20px; width: 100%;">
+                                            <div style="background-color: #143961; color: white; padding: 10px; font-weight: bold; font-size: 14px; margin-bottom: 10px;">
+                                                Date-Wise Production Summary
+                                            </div>
+                                            <table style="width: 100%; font-size: 9px; border-collapse: collapse; table-layout: fixed;" border="1" bordercolor="#b4c6e7">
+                                                <thead style="background-color: #143961; color: white;">
+                                                    <tr>
+                                                        <th style="padding: 3px 2px; text-align: center; border: 0.5px solid #b4c6e7; font-size: 9px; width: 7%;">Sr.</th>
+                                                        <th style="padding: 3px 2px; text-align: center; border: 0.5px solid #b4c6e7; font-size: 9px; width: 25%;">Review</th>
+                                                        <th style="padding: 3px 2px; text-align: center; border: 0.5px solid #b4c6e7; font-size: 9px; width: 28%;">Project Number</th>
+                                                        <th style="padding: 3px 2px; text-align: center; border: 0.5px solid #b4c6e7; font-size: 9px; width: 15%;">Process</th>
+                                                        <th style="padding: 3px 2px; text-align: center; border: 0.5px solid #b4c6e7; font-size: 9px; width: 13%;">Process Date</th>
+                                                        <th style="padding: 3px 2px; text-align: center; border: 0.5px solid #b4c6e7; font-size: 9px; width: 12%;">Loan Count</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    ${dwRowsHTML}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    `;
+                                        }
                         // 3. Fetch Loan Production Track Data
                         $.ajax({
                             type: "POST",
@@ -780,7 +913,7 @@ $(document).ready(function () {
                                         var vAddress = '';
                                         var vPhone = '';
                                         var vEmail = '';
-
+                                        var rate = 0;
                                         if (vendorData && vendorData.length > 0) {
                                             var vendor = vendorData[0];
                                             vName = vendor.VendorName || '';
@@ -902,6 +1035,8 @@ $(document).ready(function () {
 
                                             ${prodCountSectionHTML}
 
+                                            ${prodDateWiseCountSectionHTML}
+
                                             <!-- Loan Production Track Pages -->
                                             ${loanProductionPagesHTML}
                                         </div>
@@ -927,23 +1062,26 @@ $(document).ready(function () {
                                         $('#load1').hide();
                                     }
                                 });
-
-                            },
+                            }, 
                             error: function (xhr, status, error) {
                                 console.error("Error fetching loan production track for PDF: ", error);
                                 alert("Error generating PDF with production track data.");
                                 $('#load1').hide();
                             }
                         });
-
-                            },
+                                    },
+                                    error: function (xhr, status, error) {
+                                        console.error("Error fetching date-wise production count for PDF: ", error);
+                                        $('#load1').hide();
+                                    }
+                                });
+                            }, 
                             error: function (xhr, status, error) {
                                 console.error("Error fetching production count summary for PDF: ", error);
                                 $('#load1').hide();
                             }
                         });
-
-                    },
+                    }, 
                     error: function (xhr, status, error) {
                         console.error("Error fetching non-productive hours for PDF: ", error);
                         $('#load1').hide();

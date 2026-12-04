@@ -1503,5 +1503,30 @@ namespace Vendor_Portal.App_Code.DAL
             DataTable dt = SQLHelper.ExecuteDataTableCmd(cmd);
             return dt;
         }
+
+        public int InsertMenuMaster(Hashtable htParam)
+        {
+            SqlCommand cmd = SQLHelper.GetCommand(System.Data.CommandType.StoredProcedure, "usp_InsertMenuMaster_YTU");
+            SQLHelper.AddParamToSQLCmd(cmd, "@MenuMasterID", System.Data.SqlDbType.Int, 4, System.Data.ParameterDirection.Input, htParam["MenuMasterID"]);
+            SQLHelper.AddParamToSQLCmd(cmd, "@MasterName", System.Data.SqlDbType.NVarChar, 100, System.Data.ParameterDirection.Input, htParam["MasterName"]);
+            SQLHelper.AddParamToSQLCmd(cmd, "@UserID", System.Data.SqlDbType.Int, 4, System.Data.ParameterDirection.Input, htParam["UserID"]);
+            SQLHelper.AddParamToSQLCmd(cmd, "@ReturnValue", System.Data.SqlDbType.BigInt, 0, System.Data.ParameterDirection.ReturnValue, null);
+
+            SQLHelper.ExecuteNonQueryCmd(cmd);
+            int ReturnValue = Convert.ToInt32(cmd.Parameters["@ReturnValue"].Value);
+            cmd.Dispose();
+            return ReturnValue;
+        }
+
+        public DataTable GetUSLoanDateWiseProductionCount(string EmpName, string StartDate, string EndDate)
+        {
+            SqlCommand cmd = SQLHelper.GetCommand(System.Data.CommandType.StoredProcedure, "usp_GetUSLoanDateWiseProductionCount_YTU");
+            SQLHelper.AddParamToSQLCmd(cmd, "@EmpName", System.Data.SqlDbType.VarChar, 50, System.Data.ParameterDirection.Input, EmpName);
+            SQLHelper.AddParamToSQLCmd(cmd, "@StartDate", System.Data.SqlDbType.VarChar, 50, System.Data.ParameterDirection.Input, StartDate);
+            SQLHelper.AddParamToSQLCmd(cmd, "@EndDate", System.Data.SqlDbType.VarChar, 50, System.Data.ParameterDirection.Input, EndDate);
+            DataTable dt = SQLHelper.ExecuteDataTableCmd_ERP(cmd);
+            return dt;
+        }
+
     }
 }

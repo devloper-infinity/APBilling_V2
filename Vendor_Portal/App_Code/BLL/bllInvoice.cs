@@ -699,5 +699,15 @@ namespace Vendor_Portal.App_Code.BLL
         {
             return dalInvoice.GetCompanyWiseVendor(Company);
         }
+
+        public int InsertMenuMaster(Hashtable htParam)
+        {
+            return dalInvoice.InsertMenuMaster(htParam);
+        }
+
+        public DataTable GetUSLoanDateWiseProductionCount(string EmpName, string StartDate, string EndDate)
+        {
+            return dalInvoice.GetUSLoanDateWiseProductionCount(EmpName, StartDate, EndDate);
+        }
     }
 }

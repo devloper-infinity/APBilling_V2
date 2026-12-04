@@ -303,16 +303,18 @@ div[class*="container"] {
 }
 
  </style>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script src="../Scripts/Functions/VendorRegistrationMaster.js" type="text/javascript"></script>
       <script>
-          var acCsrf ='<%= HttpUtility.JavaScriptStringEncode(ApproveCostCsrfToken) %>', acAllowed =<%= ApproveCostAccessAllowed?"true":"false" %>, acAuthorized=<%= ApproveCostAuthorized?"true":"false" %>, acExpiry='<%= HttpUtility.JavaScriptStringEncode(ApproveCostExpiryUtc) %>', acTimer;
+var acCsrf = '<%= HttpUtility.JavaScriptStringEncode(ApproveCostCsrfToken) %>', acAllowed =<%= ApproveCostAccessAllowed?"true":"false" %>, acAuthorized =<%= ApproveCostAuthorized?"true":"false" %>, acExpiry = '<%= HttpUtility.JavaScriptStringEncode(ApproveCostExpiryUtc) %>', acTimer, acFiveMinWarned = false;
           $.ajaxPrefilter(function (o, x, h) { if (o.url && o.url.indexOf('VendorRegistrationMaster.aspx/') >= 0) h.setRequestHeader('X-CostMaster-CSRF', acCsrf); });
           function acSecurePost(m, d, ok, msg) { $('#acBusyText').text(msg || 'Please wait...'); $('#acBusy').show(); $.ajax({ type: 'POST', url: 'VendorRegistrationMaster.aspx/' + m, data: JSON.stringify(d || {}), dataType: 'json', contentType: 'application/json; charset=utf-8', headers: { 'X-CostMaster-CSRF': acCsrf }, success: function (r) { ok(r.d); }, error: function (x) { $('#acSecurityMessage').text((x.responseJSON && x.responseJSON.Message) || 'Unable to complete verification.').addClass('text-danger'); }, complete: function () { $('#acBusy').hide(); } }); }
           function acRequestOtp() { acSecurePost('RequestApproveCostOtp', { employeeCode: $('#acEmployeeCode').val() }, function (m) { $('#acSecurityMessage').text(m).removeClass('text-danger'); $('#acOtpRow').show(); }, 'Sending verification code...'); }
           function acVerifyOtp() { acSecurePost('VerifyApproveCostOtp', { otp: $('#acOtp').val() }, function (r) { acUnlock(r.expiryUtc, r.message); }, 'Verifying OTP...'); }
           function acUnlock(e, msg) {
-              acExpiry = e; $('#acSecurityPanel,#acUnauthorized').hide(); $('#acProtected').show();
+              acExpiry = e;
+              acFiveMinWarned = false;
+              $('#acSecurityPanel,#acUnauthorized').hide(); $('#acProtected').show();
               if (msg) {
                   $('#acVerifyBanner').text(msg).show();
               }
@@ -324,7 +326,20 @@ div[class*="container"] {
                   EditConfiguration(vendorIdFromURL);
               }
            }
-          function acTick() { var s = Math.max(0, Math.ceil((Date.parse(acExpiry) - Date.now()) / 1000)); $('#acCountdown').text(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')); if (!s) { clearInterval(acTimer); $('#acProtected').hide(); $('#acSecurityPanel').show(); $('#acSecurityMessage').text('Your Vendor Registration Master access has expired. Please verify again.').addClass('text-danger'); } }
+function acTick() {
+    var s = Math.max(0, Math.ceil((Date.parse(acExpiry) - Date.now()) / 1000)); $('#acCountdown').text(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'));
+    var warnKey = 'acWarned_' + acExpiry;
+    if (!sessionStorage.getItem(warnKey) && s > 0 && s <= 300) {
+        sessionStorage.setItem(warnKey, '1');
+        Swal.fire({
+            icon: 'warning',
+            iconColor: '#f59e0b',
+            title: 'Session Expiring Soon',
+            text: 'Your access session will expire in 5 minutes. Please save any unsaved changes.',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#f59e0b'
+        });
+    } if (!s) { clearInterval(acTimer); sessionStorage.removeItem(warnKey); $('#acProtected').hide(); $('#acSecurityPanel').show(); $('#acSecurityMessage').text('Your Vendor Registration Master access has expired. Please verify again.').addClass('text-danger'); } }
           $(document).ready(function () {
               if (!acAllowed) { $('#acUnauthorized').show(); return; } if (acAuthorized) acUnlock(acExpiry); else $('#acSecurityPanel').show();
           });

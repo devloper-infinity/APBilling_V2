@@ -239,7 +239,8 @@ namespace Vendor_Portal.Vendor
                 htParam.Add("FromDate", fromDate);
                 htParam.Add("RateType", rateType);
                 htParam.Add("Rate", rate);
-                htParam.Add("Process", Process);
+                htParam.Add("Process", Process ?? string.Empty);
+
                 htParam.Add("rateID", rateID);
                 htParam.Add("BillingCycle", BillingCycle);
                 htParam.Add("EmployeeID", EmployeeID);
@@ -784,9 +785,6 @@ namespace Vendor_Portal.Vendor
         you may not use, copy, or disclose any information
         contained in this message.
 
-        If you have received this message in error, please
-        notify the sender by email and delete the message.
-
         Thank you.
 
     </td>
@@ -795,15 +793,7 @@ namespace Vendor_Portal.Vendor
     <!-- BOTTOM -->
 
     <tr>
-    <td style='background-color:#244b73;
-               padding:8px;
-               text-align:center;
-               color:#ffffff;
-               font-size:10px;'>
-
-        INFINITY FINANCIAL TECHNOLOGY PARTNERS
-
-    </td>
+   
     </tr>
 
     </table>

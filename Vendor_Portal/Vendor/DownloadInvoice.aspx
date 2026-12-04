@@ -328,6 +328,31 @@
                </table>
            </div>
         </div>
+
+                        <!-- Divider line -->
+<hr class="my-5" id="productionDateWiseCountDivider" style="border-top: 2px dashed #b4c6e7; display: none;">
+
+<!-- ==================== PART 2.75: PRODUCTION COUNT SUMMARY TABLE ==================== -->
+<div id="tabProductionDateWiseCountContent" style="display: none;">
+   <div class="d-flex justify-content-between align-items-center mb-3 p-3 rounded" style="background-color: #143961">
+      <h6 class="mb-0 text-white"><i class="fas fa-calendar-alt"></i> Production Summary Date Wise</h6>
+   </div>
+   <div class="table-responsive">
+       <table class="table table-striped table-bordered text-center" id="LoanProductionDateWiseCountSummaryTable" style="font-size: 13px;">
+           <thead style="background-color: #143961; color: white;">
+               <tr>
+                   <th>Review</th>
+                   <th>Project Number</th>
+                   <th>Process</th>
+                    <th>Process Date</th>
+                   <th>Loan Count</th>
+               </tr>
+           </thead>
+           <tbody>
+           </tbody>
+       </table>
+   </div>
+</div>
         <!-- Divider line -->
         <hr class="my-5" style="border-top: 2px dashed #b4c6e7;">
 
