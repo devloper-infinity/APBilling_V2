@@ -407,12 +407,12 @@ namespace Vendor_Portal.Vendor
                 htmlBody.Append("<table width=\"600px\" style='font-size:12px;'><tr><td align=\"left\">" + "This message contains information which may be confidential and privileged. Unless you are the addressee (or authorized to receive for the addressee), you may not use copy or disclose to anyone the message or any information contained in the message. If you have received the message in error, please advise the sender by reply e-mail and delete the message. Thank you." + "</td></tr><tr><td align=\"center\"><b></td></tr></table>");
                 htmlBody.Append("<table width=\"600px\" style='font-size:10px;'><tr><td align=\"left\">" + "***********************************************************************************************************************************************************************************************" + " </td></tr> <tr> <br /><td align=\"center\"><b></td></tr></table>");
 
-                mc.sendEmailInvoiceApproval_IPS(ToAddress, ToCC, "n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us,b.shubhangi@infinityinternationals.us", Subject, Path,"", htmlBody);
+                mc.sendEmailInvoiceApproval_IPS(ToAddress, ToCC, "n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", Subject, Path,"", htmlBody);
             }
             else
             {
                 Subject = "Blank Email - Approved  Invoice : " + strCompany + " " + InvType + " " + InvoiceId;
-                sendMailForOnlineTracking_Canopy("n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us,b.shubhangi@infinityinternationals.us", ToCC, "n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", Subject, Path, htmlBody);
+                sendMailForOnlineTracking_Canopy("n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", ToCC, "n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", Subject, Path, htmlBody);
             }
         }
 
@@ -573,7 +573,7 @@ namespace Vendor_Portal.Vendor
             else
             {
                 Subject = "Blank Email - Approved  Invoice : " + strcompany + " " + InvoiceId;
-                sendMailForOnlineTracking_Canopy("n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us,b.shubhangi@infinityinternationals.us", ToCC, "n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", Subject, Path, htmlBody);
+                sendMailForOnlineTracking_Canopy("n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", ToCC, "n.nilkanth@infinityinternationals.us,p.kedar@infinityinternationals.us", Subject, Path, htmlBody);
             }
         }
 
