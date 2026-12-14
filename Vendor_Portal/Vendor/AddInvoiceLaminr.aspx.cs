@@ -182,7 +182,7 @@ namespace Vendor_Portal.Vendor
             returnvalue = new bllInvoice().Insert_Infinity_InvoiceDetails_Canopy(htParam);
             if (returnvalue > 0)
             {
-              mc_Laminr.sendEmailAddNewInvoice_Laminr(returnvalue,"Laminr"); // Intimation Email 
+              mc_Laminr.sendEmailAddNewInvoice_Laminr(returnvalue,"Laminr");  
             }
             return returnvalue;
         }
@@ -403,7 +403,16 @@ namespace Vendor_Portal.Vendor
 
             }
 
-
+            if (returnvalue <= 0 && InvoiceID > 0)
+            {
+                try
+                {
+                    new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "Canopy");
+                }
+                catch
+                {
+                }
+            }
 
             return returnvalue;
 

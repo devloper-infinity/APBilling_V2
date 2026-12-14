@@ -1528,5 +1528,18 @@ namespace Vendor_Portal.App_Code.DAL
             return dt;
         }
 
+
+
+        public int DeleteInfinityInvoiceDetailsCanopy(int InvoiceID, string company)
+        {
+            SqlCommand cmd = SQLHelper.GetCommand(System.Data.CommandType.StoredProcedure, "usp_DeleteInfinityInvoiceDetailsCanopy");
+            SQLHelper.AddParamToSQLCmd(cmd, "@InvoiceID", System.Data.SqlDbType.Int, 4, System.Data.ParameterDirection.Input, InvoiceID);
+            SQLHelper.AddParamToSQLCmd(cmd, "@Company", System.Data.SqlDbType.NVarChar, 40, System.Data.ParameterDirection.Input, company);
+            SQLHelper.AddParamToSQLCmd(cmd, "@ReturnValue", System.Data.SqlDbType.BigInt, 0, System.Data.ParameterDirection.ReturnValue, null);
+            SQLHelper.ExecuteNonQueryCmd(cmd);
+            int ReturnValue = Convert.ToInt32(cmd.Parameters["@ReturnValue"].Value);
+            cmd.Dispose();
+            return ReturnValue;
+        }
     }
 }

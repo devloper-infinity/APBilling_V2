@@ -462,25 +462,51 @@
     </li>
 
     <asp:Repeater ID="rptParentMenu" runat="server">
-        <ItemTemplate>
-            <li class="nav-item dropdown">
-                <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle">
-                    <%# Eval("MasterName") %>
-                </a>
-                <ul class="dropdown-menu border-0 shadow">
-                    <asp:Repeater ID="rptChildMenu" runat="server" DataSource='<%# Eval("ChildMenus") %>'>
-                        <ItemTemplate>
-                            <li>
-                                <a href='<%# Eval("PageURL") %>' class="dropdown-item">
-                                    <%# Eval("PageName") %>
-                                </a>
-                            </li>
-                        </ItemTemplate>
-                    </asp:Repeater>
-                </ul>
-            </li>
-        </ItemTemplate>
-    </asp:Repeater>
+    <ItemTemplate>
+        <li class="nav-item dropdown">
+            <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle">
+                <%# Eval("ParentName") %>
+            </a>
+            <ul class="dropdown-menu border-0 shadow">
+                <asp:Repeater ID="rptDirectPages" runat="server"
+                    DataSource='<%# Eval("DirectPages") %>'
+                    Visible='<%# !(bool)Eval("HasSubMenus") %>'>
+                    <ItemTemplate>
+                        <li>
+                            <a href='<%# ResolveUrl(Convert.ToString(Eval("PageURL"))) %>' class="dropdown-item">
+                                <%# Eval("PageName") %>
+                            </a>
+                        </li>
+                    </ItemTemplate>
+                </asp:Repeater>
+
+                <asp:Repeater ID="rptSubMenu" runat="server"
+                    DataSource='<%# Eval("SubMenus") %>'
+                    Visible='<%# (bool)Eval("HasSubMenus") %>'>
+                    <ItemTemplate>
+                        <li class="dropdown-submenu dropdown-hover">
+                            <a href="#" role="button" data-toggle="dropdown" class="dropdown-item dropdown-toggle">
+                                <%# Eval("MasterName") %>
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow">
+                                <asp:Repeater ID="rptChildMenu" runat="server" DataSource='<%# Eval("ChildMenus") %>'>
+                                    <ItemTemplate>
+                                        <li>
+                                            <a href='<%# ResolveUrl(Convert.ToString(Eval("PageURL"))) %>' class="dropdown-item">
+                                                <%# Eval("PageName") %>
+                                            </a>
+                                        </li>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                            </ul>
+                        </li>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </ul>
+        </li>
+    </ItemTemplate>
+</asp:Repeater>
+
 </ul>
 
                     <!-- Right navbar links -->

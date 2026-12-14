@@ -237,17 +237,39 @@ namespace Vendor_Portal
             rptParentMenu.DataSource = dt.AsEnumerable()
                 .GroupBy(r => new
                 {
-                    MenuMasterID = r.Field<int>("MenuMasterID"),
-                    MasterName = r.Field<string>("MasterName")
+                    ParentMenuID = r.Field<int>("ParentMenuID"),
+                    ParentName = r.Field<string>("ParentName")
                 })
-                .Select(g => new
+                .Select(pg =>
                 {
-                    g.Key.MasterName,
-                    ChildMenus = g.Select(r => new
+                    var subMenus = pg
+                        .GroupBy(r => new
+                        {
+                            MenuMasterID = r.Field<int>("MenuMasterID"),
+                            MasterName = r.Field<string>("MasterName")
+                        })
+                        .Select(mg => new
+                        {
+                            mg.Key.MasterName,
+                            ChildMenus = mg.Select(r => new
+                            {
+                                PageName = r.Field<string>("PageName"),
+                                PageURL = r.Field<string>("PageURL")
+                            }).ToList()
+                        })
+                        .ToList();
+
+                    bool hasSubMenus = subMenus.Count > 1;
+
+                    return new
                     {
-                        PageName = r.Field<string>("PageName"),
-                        PageURL = r.Field<string>("PageURL")
-                    }).ToList()
+                        pg.Key.ParentName,
+                        HasSubMenus = hasSubMenus,
+                        DirectPages = hasSubMenus
+                            ? subMenus.Take(0).SelectMany(s => s.ChildMenus).ToList()
+                            : subMenus.SelectMany(s => s.ChildMenus).ToList(),
+                        SubMenus = subMenus
+                    };
                 })
                 .ToList();
 

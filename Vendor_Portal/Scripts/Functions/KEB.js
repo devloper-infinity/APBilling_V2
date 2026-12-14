@@ -107,7 +107,7 @@ function RemoreUWKEB_OnSuccess(result) {
         var month = document.getElementById("addinvoiceKEB_month").value;
         var year = document.getElementById("addinvoiceKEB_year").value;
         var ddlinvoicetype = document.getElementById("RemoteUWKEB");
-        var invoicetype = ddlinvoicetype.options[ddlinvoicetype.selectedIndex].value;
+        var invoicetype = ddlinvoicetype.options[ddlinvoicetype.selectedIndex].text;
 
         $("#addinvoiceKEB_month").val("").trigger('change');
         $("#RemoteUWKEB_invoiceaNo_canopy").val("");
@@ -218,7 +218,8 @@ function uploadIPSexcel_OnSuccess(result) {
     }
 
     else {
-        document.getElementById("RemoreUWKEB_errmsg").innerHTML = result;
+        $("#RemoteUWKEBInvoiceExcel").val("");
+        document.getElementById("RemoreUWKEB_errmsg").innerHTML = "Excel import failed. The saved invoice has been rolled back and deleted.";
         document.getElementById("RemoreUWKEB_errmsg").style.color = 'red';
         $('#RemoreUWKEB_dverror').modal('show');
         return false;

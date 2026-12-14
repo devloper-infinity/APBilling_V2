@@ -101,17 +101,17 @@ function RemoreUWLaminr_OnSuccess(result) {
     if (result > 0) {
         document.getElementById("RemoreUWLaminr_errmsg").style.color = 'green';
         document.getElementById("RemoreUWLaminr_errmsg").innerHTML = "Invoice added successfully!";
-        $("#addinvoiceLaminr_month").val("").trigger('change');
+      //  $("#addinvoiceLaminr_month").val("").trigger('change');
         $("#RemoteUWLaminr_invoiceaNo_canopy").val("");
         $("#RemoteUWLaminr_NoOfLoans_canopy").val("");
         $("#RemoteUWLaminr_invoicedate").val("");
         $("#RemoteUWLaminrInvoice").val("");
 
-        $("#addinvoiceLaminr_year").val("");
+       // $("#addinvoiceLaminr_year").val("");
         $("#RemoteUWLaminr_invoiceamount_canopy").val("");
         $("#cm_DueDateLaminr").val("");
-        $("#RemoteUWLaminr").val("").trigger('change');
-       // $("#RemoteUWLaminrInvoiceExcel").val("");
+       //$("#RemoteUWLaminr").val("").trigger('change');
+       //$("#RemoteUWLaminrInvoiceExcel").val("");
 
         $('#RemoreUWLaminr_dverror').modal('show');
 
@@ -119,7 +119,7 @@ function RemoreUWLaminr_OnSuccess(result) {
             document.getElementById("load1").style.display = 'block';
         var month = document.getElementById("addinvoiceLaminr_month").value;
         var year = document.getElementById("addinvoiceLaminr_year").value;
-        var RemoteUW = document.getElementById("RemoteUWLaminr").value; 
+            var RemoteUW = $("#RemoteUWLaminr").val() ? $("#RemoteUWLaminr option:selected").text() : "";
             var excelInput = document.getElementById("RemoteUWLaminrInvoiceExcel");
             if (excelInput.files.length === 0) {       
                 document.getElementById("load1").style.display = 'none';
@@ -150,6 +150,8 @@ function uploadexcellaminar_OnSuccess(result) {
     if (result > 0) {
         document.getElementById("RemoreUWLaminr_errmsg").innerHTML = "Excel data added successfully!";
         $("#RemoteUWLaminrInvoiceExcel").val("");
+        $("#RemoteUWLaminr").val("").trigger('change');
+
         $('#RemoreUWLaminr_dverror').modal('show');
 
         if (invoicetype == 'Laminr') {
@@ -164,7 +166,9 @@ function uploadexcellaminar_OnSuccess(result) {
         return false;
     }
     else if (result == 0) {
-       
+        document.getElementById("RemoreUWLaminr_errmsg").style.color = 'red';
+        document.getElementById("RemoreUWLaminr_errmsg").innerHTML = "Excel import failed. The saved invoice has been rolled back and deleted.";
+        $('#RemoreUWLaminr_dverror').modal('show');
         return false;
     }
     else {

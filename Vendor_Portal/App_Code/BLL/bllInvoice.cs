@@ -709,5 +709,10 @@ namespace Vendor_Portal.App_Code.BLL
         {
             return dalInvoice.GetUSLoanDateWiseProductionCount(EmpName, StartDate, EndDate);
         }
+
+        public int DeleteInfinityInvoiceDetailsCanopy(int InvoiceID, string company)
+        {
+            return dalInvoice.DeleteInfinityInvoiceDetailsCanopy(InvoiceID, company);
+        }
     }
 }

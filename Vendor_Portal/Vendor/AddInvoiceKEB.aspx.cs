@@ -16,6 +16,7 @@ using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Vendor_Portal.App_Code.BLL;
+using Vendor_Portal.App_Code.DAL;
 
 namespace Vendor_Portal.Vendor
 {
@@ -385,7 +386,10 @@ namespace Vendor_Portal.Vendor
             }
 
 
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -481,7 +485,10 @@ namespace Vendor_Portal.Vendor
             }
 
 
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -567,7 +574,10 @@ namespace Vendor_Portal.Vendor
                 }
 
             }
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -635,7 +645,10 @@ namespace Vendor_Portal.Vendor
                 }
 
             }
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -708,7 +721,10 @@ namespace Vendor_Portal.Vendor
                 }
 
             }
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -786,7 +802,10 @@ namespace Vendor_Portal.Vendor
                 }
 
             }
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -934,7 +953,10 @@ namespace Vendor_Portal.Vendor
                 }
 
             }
-
+            if (returnvalue <= 0)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -1147,6 +1169,8 @@ namespace Vendor_Portal.Vendor
 
             return vendorList;
         }
+
+
 
     }
 }
