@@ -124,7 +124,7 @@ namespace Vendor_Portal.Vendor
         }
 
         [WebMethod]
-        public static int InsertRemoteUWLaminrInvoice(string Month, string Year, string InvoiceDate, string DueDate, string LoanCount, string InvoiceAmount, string InvoiceNumber, string RemoteUW)
+        public static int InsertRemoteUWLaminrInvoice(string Month, string Year, string InvoiceDate, string DueDate, string LoanCount, string InvoiceAmount, string InvoiceNumber, string RemoteUW, string isInvoiceOnly)
         {
             var mc_Laminr = new AddInvoiceLaminr();
             int returnvalue = 0;
@@ -180,9 +180,15 @@ namespace Vendor_Portal.Vendor
             htParam.Add("Delay", "No");
             htParam.Add("Remark", RemoteUW + '~' + Month + '-' + Year);
             returnvalue = new bllInvoice().Insert_Infinity_InvoiceDetails_Canopy(htParam);
-            if (returnvalue > 0)
+
+            //if (returnvalue > 0)
+            //{
+            //  mc_Laminr.sendEmailAddNewInvoice_Laminr(returnvalue,"Laminr");  
+            //}
+
+            if (returnvalue > 0 && isInvoiceOnly == "True")
             {
-              mc_Laminr.sendEmailAddNewInvoice_Laminr(returnvalue,"Laminr");  
+                new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(returnvalue, InvoiceType);
             }
             return returnvalue;
         }
@@ -238,6 +244,7 @@ namespace Vendor_Portal.Vendor
                             //inserting bulk Records into DataBase   
                             objbulk.WriteToServer(Dt);
                             returnvalue = 1;
+                            new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(InvoiceID, "Laminr");
                         }
                         if (RemoteUW == "Compliance")
                         {
@@ -276,6 +283,8 @@ namespace Vendor_Portal.Vendor
                             //inserting bulk Records into DataBase   
                             objbulk.WriteToServer(Dt);
                             returnvalue = 1;
+                            new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(InvoiceID, "Laminr");
+
                         }
                         if (RemoteUW == "LauraMac")
                         {
@@ -296,6 +305,8 @@ namespace Vendor_Portal.Vendor
                             //inserting bulk Records into DataBase   
                             objbulk.WriteToServer(Dt);
                             returnvalue = 1;
+                            new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(InvoiceID, "Laminr");
+
                         }
                         if (RemoteUW == "LoanLogics")
                         {
@@ -323,6 +334,8 @@ namespace Vendor_Portal.Vendor
                             //inserting bulk Records into DataBase   
                             objbulk.WriteToServer(Dt);
                             returnvalue = 1;
+                            new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(InvoiceID, "Laminr");
+
                         }
 
                         if (RemoteUW == "Stewart_CD BPO")
@@ -356,6 +369,8 @@ namespace Vendor_Portal.Vendor
                             //inserting bulk Records into DataBase   
                             objbulk.WriteToServer(Dt);
                             returnvalue = 1;
+                            new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(InvoiceID, "Laminr");
+
                         }
                         if (RemoteUW == "Stewart_AVM")
                         {
@@ -388,6 +403,8 @@ namespace Vendor_Portal.Vendor
                             //inserting bulk Records into DataBase   
                             objbulk.WriteToServer(Dt);
                             returnvalue = 1;
+                            new AddInvoiceLaminr().sendEmailAddNewInvoice_Laminr(InvoiceID, "Laminr");
+
                         }
 
                     }

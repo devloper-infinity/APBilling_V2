@@ -30,6 +30,8 @@ function RemoteUWKEB_submit() {
     var invoicepdf = document.getElementById("RemoteUWKEBInvoice").value;
     var ddlinvoicetype = document.getElementById("RemoteUWKEB");
     var invoicetype = ddlinvoicetype.options[ddlinvoicetype.selectedIndex].text;
+
+    var isInvoiceOnly = document.getElementById("invoiceCheck").checked;
     function showCustomAlert(message) {
         Swal.fire({
             html: '<h6 class="font-weight-bold text-dark m-0">' + message + '</h6>',
@@ -73,7 +75,7 @@ function RemoteUWKEB_submit() {
     }
     document.getElementById("load1").style.display = 'block'; 
 
-    PageMethods.InsertRemoteUWKEBInvoice(month, year, invoicedate, duedate, loancount, invoiceamount, invoicenumber, invoicetype,RemoreUWKEB_OnSuccess, RemoreUWKEB_OnError);
+    PageMethods.InsertRemoteUWKEBInvoice(month, year, invoicedate, duedate, loancount, invoiceamount, invoicenumber, invoicetype, isInvoiceOnly, RemoreUWKEB_OnSuccess, RemoreUWKEB_OnError);
     return false;
 }
 

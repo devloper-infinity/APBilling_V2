@@ -47,6 +47,7 @@ function RemoteUWLaminr_submit() {
 
     var ddlinvoicetype = document.getElementById("RemoteUWLaminr");
     var invoicetype = ddlinvoicetype.options[ddlinvoicetype.selectedIndex].text;
+    var isInvoiceOnly = document.getElementById("invoiceCheck").checked;
     function showCustomAlert(message) {
         Swal.fire({
             html: '<h6 class="font-weight-bold text-dark m-0">' + message + '</h6>',
@@ -91,7 +92,7 @@ function RemoteUWLaminr_submit() {
         return false;
     }
 
-    PageMethods.InsertRemoteUWLaminrInvoice(month, year, invoicedate, duedate, loancount, invoiceamount, invoicenumber, RemoteUW, RemoreUWLaminr_OnSuccess, RemoreUWLaminr_OnError);
+    PageMethods.InsertRemoteUWLaminrInvoice(month, year, invoicedate, duedate, loancount, invoiceamount, invoicenumber, RemoteUW, isInvoiceOnly, RemoreUWLaminr_OnSuccess, RemoreUWLaminr_OnError);
     return false;
 }
 function RemoreUWLaminr_OnSuccess(result) {
@@ -151,7 +152,9 @@ function uploadexcellaminar_OnSuccess(result) {
         document.getElementById("RemoreUWLaminr_errmsg").innerHTML = "Excel data added successfully!";
         $("#RemoteUWLaminrInvoiceExcel").val("");
         $("#RemoteUWLaminr").val("").trigger('change');
-
+        $("#addinvoiceLaminr_month").val("").trigger('change');
+        $("#addinvoiceLaminr_year").val("");
+        $("#RemoteUWLaminr").val("").trigger('change');
         $('#RemoreUWLaminr_dverror').modal('show');
 
         if (invoicetype == 'Laminr') {
@@ -169,12 +172,18 @@ function uploadexcellaminar_OnSuccess(result) {
         document.getElementById("RemoreUWLaminr_errmsg").style.color = 'red';
         document.getElementById("RemoreUWLaminr_errmsg").innerHTML = "Excel import failed. The saved invoice has been rolled back and deleted.";
         $('#RemoreUWLaminr_dverror').modal('show');
+        $("#RemoteUWLaminr").val("").trigger('change');
+        $("#addinvoiceLaminr_month").val("").trigger('change');
+        $("#addinvoiceLaminr_year").val("");
         return false;
     }
     else {
         document.getElementById("RemoreUWLaminr_errmsg").innerHTML = "Oops! Error occured while adding invoice. Please contact administrator!";
         document.getElementById("RemoreUWLaminr_errmsg").style.color = 'red';
         $('#RemoreUWLaminr_dverror').modal('show');
+        $("#RemoteUWLaminr").val("").trigger('change');
+        $("#addinvoiceLaminr_month").val("").trigger('change');
+        $("#addinvoiceLaminr_year").val("");
         return false;
     }
     return false;
