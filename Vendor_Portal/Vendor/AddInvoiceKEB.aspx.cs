@@ -110,7 +110,7 @@ namespace Vendor_Portal.Vendor
         }
 
         [WebMethod]
-        public static int InsertRemoteUWKEBInvoice(string Month, string Year, string InvoiceDate, string DueDate, string LoanCount, string InvoiceAmount, string InvoiceNumber,string InvoiceType)
+        public static int InsertRemoteUWKEBInvoice(string Month, string Year, string InvoiceDate, string DueDate, string LoanCount, string InvoiceAmount, string InvoiceNumber,string InvoiceType, string isInvoiceOnly)
         {
             try
             {
@@ -263,11 +263,16 @@ namespace Vendor_Portal.Vendor
             returnvalue = new bllInvoice().Insert_Infinity_InvoiceDetails(htParam);
 
 
-            if (returnvalue > 0)
-            {
-               mc_KEB.sendEmailAddNewInvoice_KEB(returnvalue, InvoiceType);
-            }
-            return returnvalue;
+                //if (returnvalue > 0)
+                //{
+                //   mc_KEB.sendEmailAddNewInvoice_KEB(returnvalue, InvoiceType);
+                //}
+
+                if (returnvalue > 0 && isInvoiceOnly == "True")
+                {
+                    new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(returnvalue, InvoiceType);
+                }
+                return returnvalue;
             }
             catch (Exception ex)
             {
@@ -372,6 +377,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = 1;
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "KEB");
                     }
                     catch (Exception ex)
                     {
@@ -390,6 +396,7 @@ namespace Vendor_Portal.Vendor
             {
                 new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
             }
+
             return returnvalue;
         }
 
@@ -471,6 +478,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = 1;
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "KEB");
                     }
                     catch (Exception ex)
                     {
@@ -489,6 +497,7 @@ namespace Vendor_Portal.Vendor
             {
                 new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
             }
+
             return returnvalue;
         }
 
@@ -562,6 +571,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = 1;
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "ComplianceEase");
                     }
                     catch (Exception ex)
                     {
@@ -633,6 +643,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = 1;
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "LauraMac");
                     }
                     catch (Exception ex)
                     {
@@ -709,6 +720,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = 1;
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "LoanLogics");
                     }
                     catch (Exception ex)
                     {
@@ -790,6 +802,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = 1;
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "KEB");
                     }
                     catch (Exception ex)
                     {
@@ -866,6 +879,7 @@ namespace Vendor_Portal.Vendor
                         //inserting bulk Records into DataBase   
                         objbulk.WriteToServer(Dt);
                         returnvalue = "1";
+                        new AddInvoiceKEB().sendEmailAddNewInvoice_KEB(InvoiceID, "PacerDetails");
                     }
                     catch (Exception ex)
                     {
@@ -878,7 +892,12 @@ namespace Vendor_Portal.Vendor
                 }
 
             }
+            bool isSuccess = returnvalue == "1";
 
+            if (!isSuccess)
+            {
+                new bllInvoice().DeleteInfinityInvoiceDetailsCanopy(InvoiceID, "IPS");
+            }
             return returnvalue;
         }
 
@@ -1026,6 +1045,9 @@ namespace Vendor_Portal.Vendor
 
             ToAddress = "s.chandrakant@infinity-data.com";
             ToCC = "Robert.Williams@infinity-data.com";
+
+            //ToAddress = "k.aarti@infinity-data.com";
+            //ToCC = "k.aarti@infinity-data.com";
 
             string BillingDatePeriod = "";
 
